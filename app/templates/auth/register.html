@@ -1,0 +1,66 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<div class='auth-container' style='max-width: 500px;'>
+    <h2 class='auth-title'>
+        <i class='fas fa-user-plus'></i> Ro'yxatdan o'tish
+    </h2>
+    
+    <form class='auth-form' method='POST'>
+        <div style='display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;'>
+            <div class='form-group'>
+                <label><i class='fas fa-user'></i> Ism</label>
+                <input type='text' name='first_name' placeholder='Ism' required>
+            </div>
+            
+            <div class='form-group'>
+                <label><i class='fas fa-user'></i> Familiya</label>
+                <input type='text' name='last_name' placeholder='Familiya' required>
+            </div>
+        </div>
+        
+        <div class='form-group'>
+            <label><i class='fas fa-envelope'></i> Email</label>
+            <input type='email' name='email' placeholder='example@mail.com' required>
+        </div>
+        
+        <div class='form-group'>
+            <label><i class='fas fa-phone'></i> Telefon</label>
+            <input type='tel' name='phone' placeholder='+998 90 123 45 67' required>
+        </div>
+        
+        <div class='form-group'>
+            <label><i class='fas fa-user-md'></i> Kim sifatida</label>
+            <select name='role' required>
+                <option value='patient'>Bemor</option>
+                <option value='doctor'>Shifokor</option>
+            </select>
+        </div>
+        
+        <div class='form-group'>
+            <label><i class='fas fa-lock'></i> Parol</label>
+            <input type='password' name='password' placeholder='••••••••' required>
+        </div>
+        
+        <div class='form-group'>
+            <label><i class='fas fa-lock'></i> Parolni takrorlang</label>
+            <input type='password' name='confirm_password' placeholder='••••••••' required>
+        </div>
+        
+        <div style='margin-bottom: 1.5rem;'>
+            <label>
+                <input type='checkbox' required> 
+                <a href='#'>Foydalanish shartlari</a> va <a href='#'>Maxfiylik siyosati</a>ga roziman
+            </label>
+        </div>
+        
+        <button type='submit' class='auth-btn'>
+            <i class='fas fa-user-plus'></i> Ro'yxatdan o'tish
+        </button>
+    </form>
+    
+    <div class='auth-footer'>
+        Hisobingiz bormi? <a href='/auth/login'>Kirish</a>
+    </div>
+</div>
+{% endblock %}

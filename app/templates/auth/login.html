@@ -1,0 +1,48 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<div class='auth-container'>
+    <h2 class='auth-title'>
+        <i class='fas fa-sign-in-alt'></i> Tizimga kirish
+    </h2>
+    
+    <form class='auth-form' method='POST'>
+        <div class='form-group'>
+            <label><i class='fas fa-user'></i> Username</label>
+            <input type='text' name='username' placeholder='username' required>
+        </div>
+        
+        <div class='form-group'>
+            <label><i class='fas fa-lock'></i> Parol</label>
+            <input type='password' name='password' placeholder='••••••••' required>
+        </div>
+        
+        <div style='display: flex; justify-content: space-between; margin-bottom: 1.5rem;'>
+            <label>
+                <input type='checkbox'> Eslab qol
+            </label>
+            <a href='#' style='color: var(--primary);'>Parolni unutdingizmi?</a>
+        </div>
+        
+        <button type='submit' class='auth-btn'>
+            <i class='fas fa-arrow-right'></i> Kirish
+        </button>
+    </form>
+    
+    <div class='auth-footer'>
+        Hisobingiz yo'qmi? <a href='/auth/register'>Ro'yxatdan o'tish</a>
+    </div>
+    
+    <div style='text-align: center; margin-top: 2rem;'>
+        <p style='color: #666;'>yoki</p>
+        <div style='display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;'>
+            <button style='padding: 0.75rem 1.5rem; border: 2px solid #e0e0e0; border-radius: 10px; background: white; cursor: pointer;'>
+                <i class='fab fa-google' style='color: #DB4437;'></i> Google
+            </button>
+            <button style='padding: 0.75rem 1.5rem; border: 2px solid #e0e0e0; border-radius: 10px; background: white; cursor: pointer;'>
+                <i class='fab fa-facebook' style='color: #4267B2;'></i> Facebook
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

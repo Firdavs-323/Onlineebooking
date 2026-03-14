@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Chat xonasi #{{ appointment_id }}</h1>
+<div style='border: 1px solid #ddd; height: 400px; padding: 1rem; overflow-y: auto; margin-bottom: 1rem;'>
+    <p>Chat messages will appear here</p>
+</div>
+<form>
+    <input type='text' style='width: 80%; padding: 0.5rem;' placeholder='Xabaringizni yozing...'>
+    <button type='submit' style='padding: 0.5rem 1rem;'>Yuborish</button>
+</form>
+{% endblock %}

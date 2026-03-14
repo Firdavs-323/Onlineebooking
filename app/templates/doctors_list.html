@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Header -->
+<div style='text-align: center; margin-bottom: 3rem;'>
+    <h1 style='color: white; font-size: 3rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);'>
+        ?? Mutaxassis shifokorlarimiz
+    </h1>
+    <p style='color: white; font-size: 1.2rem;'>Eng yaxshi shifokorlardan birini tanlang</p>
+</div>
+
+<!-- Filters -->
+<div style='background: rgba(255,255,255,0.95); padding: 1.5rem; border-radius: 20px; margin-bottom: 2rem; backdrop-filter: blur(10px);'>
+    <form style='display: flex; gap: 1rem; flex-wrap: wrap;'>
+        <select style='flex: 1; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px;'>
+            <option>Barcha mutaxassisliklar</option>
+            <option>Kardiolog</option>
+            <option>Nevrolog</option>
+            <option>Pediatr</option>
+            <option>Stomatolog</option>
+        </select>
+        <select style='flex: 1; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px;'>
+            <option>Narx bo'yicha</option>
+            <option>Arzondan qimmatga</option>
+            <option>Qimmatdan arzonga</option>
+        </select>
+        <select style='flex: 1; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px;'>
+            <option>Tajriba bo'yicha</option>
+            <option>0-5 yil</option>
+            <option>5-10 yil</option>
+            <option>10+ yil</option>
+        </select>
+        <button type='submit' class='btn btn-primary' style='padding: 1rem 2rem;'>
+            <i class='fas fa-filter'></i> Filter
+        </button>
+    </form>
+</div>
+
+<!-- Doctors Grid -->
+<div class='doctors-grid'>
+    {% for doctor in doctors %}
+    <div class='doctor-card'>
+        <span class='doctor-badge'>? {{ doctor.rating }}</span>
+        <img src='{{ doctor.image }}' alt='{{ doctor.name }}' class='doctor-image'>
+        <div class='doctor-info'>
+            <h3 class='doctor-name'>{{ doctor.name }}</h3>
+            <p class='doctor-specialty'>{{ doctor.specialty }}</p>
+            <div class='doctor-rating'>
+                <div class='stars'>
+                    {% for i in range(5) %}
+                        {% if i < doctor.rating|int %}
+                            <i class='fas fa-star'></i>
+                        {% elif doctor.rating - i > 0.5 %}
+                            <i class='fas fa-star-half-alt'></i>
+                        {% else %}
+                            <i class='far fa-star'></i>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <span>({{ doctor.rating }})</span>
+            </div>
+            <div class='doctor-stats'>
+                <span><i class='fas fa-briefcase'></i> {{ doctor.experience }} yil</span>
+                <span><i class='fas fa-user-md'></i> {{ doctor.patients }} bemor</span>
+            </div>
+            <div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;'>
+                <span class='doctor-fee'>{{ doctor.fee }}$</span>
+                <span><i class='fas fa-clock'></i> 30 min</span>
+            </div>
+            <button class='book-btn' onclick="window.location.href='/doctor/{{ doctor.id }}'">
+                <i class='fas fa-calendar-check'></i> Qabulga yozilish
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+<div style='display: flex; justify-content: center; gap: 0.5rem; margin-top: 3rem;'>
+    <button class='btn btn-outline' style='background: white;'><i class='fas fa-chevron-left'></i></button>
+    <button class='btn btn-primary' style='background: var(--gradient);'>1</button>
+    <button class='btn btn-outline' style='background: white;'>2</button>
+    <button class='btn btn-outline' style='background: white;'>3</button>
+    <button class='btn btn-outline' style='background: white;'>4</button>
+    <button class='btn btn-outline' style='background: white;'>5</button>
+    <button class='btn btn-outline' style='background: white;'><i class='fas fa-chevron-right'></i></button>
+</div>
+{% endblock %}

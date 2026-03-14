@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Admin paneli</h1>
+<div style='display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem;'>
+    <div style='border: 1px solid #ddd; padding: 1rem;'>
+        <h3>Foydalanuvchilar</h3>
+        <p style='font-size: 2rem;'>0</p>
+        <a href='/admin/users'>Boshqarish</a>
+    </div>
+    <div style='border: 1px solid #ddd; padding: 1rem;'>
+        <h3>Shifokorlar</h3>
+        <p style='font-size: 2rem;'>0</p>
+        <a href='/admin/users?role=doctor'>Boshqarish</a>
+    </div>
+    <div style='border: 1px solid #ddd; padding: 1rem;'>
+        <h3>Qabullar</h3>
+        <p style='font-size: 2rem;'>0</p>
+        <a href='#'>Boshqarish</a>
+    </div>
+</div>
+{% endblock %}

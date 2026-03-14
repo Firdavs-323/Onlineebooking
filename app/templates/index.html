@@ -1,0 +1,98 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class='hero'>
+    <h1 class='float'>Sog'lig'ingiz – <br>Bizning qayg'uramiz</h1>
+    <p>Eng yaxshi shifokorlarga online qabul. 10 daqiqada shifokor tanlang va qabulga yoziling.</p>
+    
+    <form class='search-box' action='/doctors' method='get'>
+        <input type='text' name='search' placeholder='Shifokor nomi yoki mutaxassislik...'>
+        <button type='submit'><i class='fas fa-search'></i> Izlash</button>
+    </form>
+</section>
+
+<!-- Stats Section -->
+<section class='stats'>
+    <div class='stat-card'>
+        <div class='stat-number'>150+</div>
+        <div class='stat-label'>Mutaxassis shifokorlar</div>
+    </div>
+    <div class='stat-card'>
+        <div class='stat-number'>15k+</div>
+        <div class='stat-label'>Mamnun bemorlar</div>
+    </div>
+    <div class='stat-card'>
+        <div class='stat-number'>24/7</div>
+        <div class='stat-label'>Online qabul</div>
+    </div>
+    <div class='stat-card'>
+        <div class='stat-number'>98%</div>
+        <div class='stat-label'>Mijozlar roziligi</div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class='categories'>
+    <h2 class='section-title'>Mutaxassisliklar</h2>
+    <div class='category-grid'>
+        <div class='category-card pulse'>
+            <div class='category-icon'>❤️</div>
+            <div class='category-name'>Kardiolog</div>
+        </div>
+        <div class='category-card pulse'>
+            <div class='category-icon'>🧠</div>
+            <div class='category-name'>Nevrolog</div>
+        </div>
+        <div class='category-card pulse'>
+            <div class='category-icon'>👶</div>
+            <div class='category-name'>Pediatr</div>
+        </div>
+        <div class='category-card pulse'>
+            <div class='category-icon'>🦷</div>
+            <div class='category-name'>Stomatolog</div>
+        </div>
+        <div class='category-card pulse'>
+            <div class='category-icon'>👁️</div>
+            <div class='category-name'>Oftalmolog</div>
+        </div>
+        <div class='category-card pulse'>
+            <div class='category-icon'>🦴</div>
+            <div class='category-name'>Ortoped</div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class='features'>
+    <div class='feature-card'>
+        <div class='feature-icon'>📱</div>
+        <h3 class='feature-title'>Mobil ilova</h3>
+        <p>Istagan joydan turib qabulga yoziling</p>
+    </div>
+    <div class='feature-card'>
+        <div class='feature-icon'>💬</div>
+        <h3 class='feature-title'>Online chat</h3>
+        <p>Shifokor bilan bevosita muloqot</p>
+    </div>
+    <div class='feature-card'>
+        <div class='feature-icon'>🔔</div>
+        <h3 class='feature-title'>Eslatmalar</h3>
+        <p>Qabul vaqtini eslatib turamiz</p>
+    </div>
+    <div class='feature-card'>
+        <div class='feature-icon'>💳</div>
+        <h3 class='feature-title'>Online to'lov</h3>
+        <p>Xavfsiz va qulay to'lov tizimi</p>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<div style='text-align: center; padding: 4rem; background: rgba(255,255,255,0.1); border-radius: 30px;'>
+    <h2 style='color: white; font-size: 2.5rem; margin-bottom: 1rem;'>Hoziroq boshlang!</h2>
+    <p style='color: white; margin-bottom: 2rem;'>1000+ bemorlar bizga ishonishadi</p>
+    <a href='/auth/register' class='btn btn-primary' style='padding: 1rem 3rem; font-size: 1.2rem;'>
+        Bepul ro'yxatdan o'tish
+    </a>
+</div>
+{% endblock %}
